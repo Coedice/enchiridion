@@ -193,7 +193,7 @@ html.roman .toc .num {
 
 .chapter {
   padding-top: 32px;
-  scroll-margin-top: 62px;
+  scroll-margin-top: var(--bar, 62px);
 }
 
 .chapter .num {
@@ -276,6 +276,150 @@ html.roman .chapter .num {
 
 #chapter-audio {
   display: none;
+}
+
+/* Player bar */
+.player {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 10px 24px max(14px, env(safe-area-inset-bottom));
+  background: var(--bg);
+  border-top: 2px solid var(--strong-rule);
+  z-index: 20;
+  font-family: var(--display);
+}
+
+.player[hidden] {
+  display: none;
+}
+
+.player-title {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  width: 100%;
+  min-height: 32px;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+}
+
+.player-title .num {
+  color: var(--red);
+  font-size: 15px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.player-name {
+  font-size: 17px;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.player-scrub {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.player-clock {
+  min-width: 38px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.player-clock:last-child {
+  text-align: right;
+}
+
+#player-seek {
+  flex: 1;
+  appearance: none;
+  -webkit-appearance: none;
+  height: 44px;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+#player-seek::-webkit-slider-runnable-track {
+  height: 4px;
+  background: linear-gradient(to right, var(--red) var(--progress, 0%), var(--rule) var(--progress, 0%));
+}
+
+#player-seek::-moz-range-track {
+  height: 4px;
+  background: linear-gradient(to right, var(--red) var(--progress, 0%), var(--rule) var(--progress, 0%));
+}
+
+#player-seek::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 16px;
+  height: 16px;
+  margin-top: -6px;
+  background: var(--text);
+  border: none;
+  border-radius: 0;
+}
+
+#player-seek::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  background: var(--text);
+  border: none;
+  border-radius: 0;
+}
+
+.player-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 36px;
+}
+
+.player-skip,
+.player-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  cursor: pointer;
+}
+
+.player-skip {
+  width: 48px;
+  height: 48px;
+  background: none;
+  color: var(--text);
+  font-family: var(--display);
+}
+
+.player-toggle {
+  width: 60px;
+  height: 60px;
+  background: var(--red);
+  color: var(--on-red);
+}
+
+.player-toggle .icon-pause,
+.player.playing .player-toggle .icon-play {
+  display: none;
+}
+
+.player.playing .player-toggle .icon-pause {
+  display: block;
 }
 
 .chapter .text {
