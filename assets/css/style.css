@@ -550,3 +550,56 @@ html.roman .chapter .num {
     transition: none;
   }
 }
+
+/* Page turn: opening a chapter swings the contents page away from its left
+   edge like a turning page; going back turns it in again. Browsers without
+   cross-page view transitions, and Reduce Motion, change pages instantly. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    transform-origin: left center;
+    backface-visibility: hidden;
+  }
+
+  html:active-view-transition-type(open)::view-transition-old(root) {
+    z-index: 2;
+    animation: page-away 420ms cubic-bezier(0.45, 0, 0.25, 1) both;
+  }
+
+  html:active-view-transition-type(open)::view-transition-new(root) {
+    animation: page-under 420ms ease-out both;
+  }
+
+  html:active-view-transition-type(close)::view-transition-new(root) {
+    z-index: 2;
+    animation: page-away 380ms cubic-bezier(0.45, 0, 0.25, 1) reverse both;
+  }
+
+  html:active-view-transition-type(close)::view-transition-old(root) {
+    animation: page-under 380ms ease-in reverse both;
+  }
+}
+
+@keyframes page-away {
+  from {
+    transform: perspective(1800px) rotateY(0deg);
+    box-shadow: 0 0 0 rgba(0, 0, 0, 0);
+  }
+  to {
+    transform: perspective(1800px) rotateY(-100deg);
+    box-shadow: 40px 0 60px rgba(0, 0, 0, 0.35);
+  }
+}
+
+@keyframes page-under {
+  from {
+    filter: brightness(0.75);
+  }
+  to {
+    filter: brightness(1);
+  }
+}
