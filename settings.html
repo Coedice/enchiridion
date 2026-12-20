@@ -4,24 +4,33 @@ title: Settings
 ---
 
 <header class="appbar">
-  <a class="back-btn" href="{{ '/' | relative_url }}" aria-label="Back">&#8592;</a>
-  <h1>Settings</h1>
-  <span style="width: 36px"></span>
+  <a class="icon-btn" href="{{ '/' | relative_url }}" aria-label="Back to contents">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+  </a>
+  <span class="appbar-title">Settings</span>
+  <span class="icon-btn" aria-hidden="true"></span>
 </header>
 
 <main class="settings">
-  <div class="label">Translation:</div>
+  <label class="label" for="translation-select">Translation</label>
   <select id="translation-select"></select>
-
-  <button id="translation-source">View translation source</button>
+  <button id="translation-source" class="outline-btn">View translation source</button>
 
   <div class="row">
-    <span class="label" style="margin: 0">Use Roman numerals:</span>
-    <label class="switch">
-      <input type="checkbox" id="roman-toggle">
-      <span class="slider"></span>
-    </label>
+    <label for="dark-toggle">Dark mode</label>
+    <span class="switch">
+      <input type="checkbox" id="dark-toggle">
+      <span class="slider" aria-hidden="true"></span>
+    </span>
   </div>
 
-  <button id="dev-website">GitHub repo</button>
+  <div class="row">
+    <label for="roman-toggle">Roman numerals</label>
+    <span class="switch">
+      <input type="checkbox" id="roman-toggle">
+      <span class="slider" aria-hidden="true"></span>
+    </span>
+  </div>
+
+  <button id="dev-website" class="outline-btn">GitHub repo</button>
 </main>

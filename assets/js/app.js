@@ -1,14 +1,13 @@
 (function () {
   var STORAGE_TRANSLATION = 'selectedTranslation';
   var STORAGE_ROMAN = 'useRomanNumerals';
+  var STORAGE_DARK = 'darkMode';
   var DEFAULT_TRANSLATION = 'William Abbott Oldfather';
 
   var AUDIO_SLUGS = {
     'William Abbott Oldfather': 'william-abbott-oldfather'
   };
-  var AUDIO_MARK = '\uD83D\uDD0A';
-  var AUDIO_PLAY = '\u25B6';
-  var AUDIO_PAUSE = '\u275A\u275A';
+  var AUDIO_MARK = '(with audio)';
 
   function pad2(n) {
     return n < 10 ? '0' + n : String(n);
@@ -38,6 +37,24 @@
     try {
       localStorage.setItem(STORAGE_ROMAN, value ? 'true' : 'false');
     } catch (e) {}
+    document.documentElement.classList.toggle('roman', value);
+  }
+
+  function getDark() {
+    try {
+      return localStorage.getItem(STORAGE_DARK) === 'true';
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function setDark(value) {
+    try {
+      localStorage.setItem(STORAGE_DARK, value ? 'true' : 'false');
+    } catch (e) {}
+    document.documentElement.classList.toggle('dark', value);
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.content = value ? '#111111' : '#ffffff';
   }
 
   function romanize(number) {
@@ -58,7 +75,7 @@
     document.querySelectorAll('.chapter-number').forEach(function (el) {
       var n = parseInt(el.getAttribute('data-num'), 10);
       if (!n) return;
-      el.textContent = useRoman ? romanize(n) : String(n);
+      el.textContent = useRoman ? romanize(n) : pad2(n);
     });
   }
 
@@ -103,6 +120,7 @@
     var select = document.getElementById('translation-select');
     var sourceBtn = document.getElementById('translation-source');
     var romanToggle = document.getElementById('roman-toggle');
+    var darkToggle = document.getElementById('dark-toggle');
     var devBtn = document.getElementById('dev-website');
 
     if (select) {
@@ -137,6 +155,13 @@
       });
     }
 
+    if (darkToggle) {
+      darkToggle.checked = getDark();
+      darkToggle.addEventListener('change', function () {
+        setDark(darkToggle.checked);
+      });
+    }
+
     if (devBtn) {
       devBtn.addEventListener('click', function () {
         window.open('https://github.com/Coedice/enchiridion', '_blank');
@@ -147,7 +172,7 @@
   function resetPlayButtons() {
     document.querySelectorAll('.play-btn.playing').forEach(function (btn) {
       btn.classList.remove('playing');
-      btn.innerHTML = AUDIO_PLAY;
+      btn.querySelector('.play-label').textContent = 'Listen';
       btn.setAttribute('aria-label', 'Play audio');
     });
   }
@@ -179,7 +204,7 @@
           audio.removeAttribute('data-current');
         });
         btn.classList.add('playing');
-        btn.innerHTML = AUDIO_PAUSE;
+        btn.querySelector('.play-label').textContent = 'Pause';
         btn.setAttribute('aria-label', 'Pause audio');
       });
     });
