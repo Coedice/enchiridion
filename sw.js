@@ -1,4 +1,4 @@
-var CACHE = 'enchiridion-v8';
+var CACHE = 'enchiridion-v9';
 var CORE = [
   './',
   './index.html',
@@ -8,7 +8,9 @@ var CORE = [
   './assets/css/style.css',
   './assets/js/app.js',
   './assets/data/translations.json',
-  './assets/images/app_icon.png'
+  './assets/images/app_icon.png',
+  './assets/fonts/space-grotesk.woff2',
+  './assets/fonts/inter.woff2'
 ];
 
 self.addEventListener('install', function (event) {
