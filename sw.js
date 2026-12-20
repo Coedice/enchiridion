@@ -1,4 +1,4 @@
-var CACHE = 'enchiridion-v9';
+var CACHE = 'enchiridion-v10';
 var CORE = [
   './',
   './index.html',
@@ -9,6 +9,7 @@ var CORE = [
   './assets/js/app.js',
   './assets/data/translations.json',
   './assets/images/app_icon.png',
+  './assets/images/app_icon_192.png',
   './assets/fonts/space-grotesk.woff2',
   './assets/fonts/inter.woff2'
 ];

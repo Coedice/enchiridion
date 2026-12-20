@@ -109,11 +109,40 @@
           play.setAttribute('data-audio', slug ? chapterAudioUrl(slug, idx) : '');
         }
       });
-      if (window.location.hash) {
-        var target = document.querySelector(window.location.hash);
-        if (target) target.scrollIntoView();
-      }
+      pinToHash();
     });
+  }
+
+  /* Opening a chapter: jump to it once its text is in, then hold it under the
+     top bar while web fonts finish loading and the chapters above re-wrap.
+     Chrome does this by itself (scroll anchoring); Safari doesn't, which left
+     the chapter too high or too low. Holding stops as soon as the reader
+     scrolls, or after a few seconds. */
+  function pinToHash() {
+    var hash = window.location.hash;
+    var target = hash && document.getElementById(decodeURIComponent(hash.slice(1)));
+    if (!target) return;
+    var holding = true;
+    var bar = document.querySelector('.appbar');
+    var jump = function () {
+      if (!holding) return;
+      if (bar) document.documentElement.style.setProperty('--bar', bar.offsetHeight + 'px');
+      target.scrollIntoView();
+    };
+    var release = function () {
+      holding = false;
+    };
+    ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(function (type) {
+      window.addEventListener(type, release, { once: true, passive: true });
+    });
+    setTimeout(release, 4000);
+    jump();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(jump);
+    if (window.ResizeObserver) {
+      var observer = new ResizeObserver(jump);
+      observer.observe(document.getElementById('content-page'));
+      setTimeout(function () { observer.disconnect(); }, 4000);
+    }
   }
 
   function initSettings(translations) {
@@ -169,45 +198,156 @@
     }
   }
 
-  function resetPlayButtons() {
-    document.querySelectorAll('.play-btn.playing').forEach(function (btn) {
-      btn.classList.remove('playing');
-      btn.querySelector('.play-label').textContent = 'Listen';
-      btn.setAttribute('aria-label', 'Play audio');
-    });
+  /* The player: a bar along the bottom of the reading page, like a music
+     app's. Listen on a chapter starts it; the bar scrubs, skips 10 seconds
+     either way, pauses, and carries on into the next chapter when one ends. */
+  var SKIP = 10;
+
+  function clock(seconds) {
+    if (!isFinite(seconds) || seconds < 0) seconds = 0;
+    var m = Math.floor(seconds / 60);
+    var s = Math.floor(seconds % 60);
+    return m + ':' + (s < 10 ? '0' : '') + s;
+  }
+
+  function numeral(n) {
+    return getRoman() ? romanize(n) : pad2(n);
   }
 
   function initPlayer() {
     var audio = document.getElementById('chapter-audio');
-    if (!audio) return;
-    audio.addEventListener('ended', resetPlayButtons);
-    audio.addEventListener('pause', resetPlayButtons);
-    audio.addEventListener('error', function () {
-      resetPlayButtons();
-      audio.removeAttribute('src');
-      audio.removeAttribute('data-current');
-    });
+    var bar = document.getElementById('player');
+    if (!audio || !bar) return;
+    var toggle = document.getElementById('player-toggle');
+    var seek = document.getElementById('player-seek');
+    var elapsed = document.getElementById('player-time');
+    var total = document.getElementById('player-duration');
+    var num = document.getElementById('player-num');
+    var name = document.getElementById('player-name');
+    var current = null; // the chapter <section> being played
+    var dragging = false;
+
+    function buttonOf(section) {
+      return section && section.querySelector('.play-btn');
+    }
+
+    function showProgress() {
+      var duration = audio.duration || 0;
+      seek.max = duration || 0;
+      if (!dragging) seek.value = audio.currentTime || 0;
+      var shown = dragging ? parseFloat(seek.value) : audio.currentTime;
+      elapsed.textContent = clock(shown);
+      total.textContent = clock(duration);
+      bar.style.setProperty('--progress', duration ? (shown / duration) * 100 + '%' : '0%');
+    }
+
+    function showState() {
+      var playing = !audio.paused && !audio.ended;
+      bar.classList.toggle('playing', playing);
+      toggle.setAttribute('aria-label', playing ? 'Pause' : 'Play');
+      document.querySelectorAll('.play-btn').forEach(function (btn) {
+        var on = playing && current && btn === buttonOf(current);
+        btn.classList.toggle('playing', !!on);
+        btn.querySelector('.play-label').textContent = on ? 'Pause' : 'Listen';
+        btn.setAttribute('aria-label', on ? 'Pause audio' : 'Play audio');
+      });
+      if ('mediaSession' in navigator) {
+        navigator.mediaSession.playbackState = playing ? 'playing' : 'paused';
+      }
+    }
+
+    function play() {
+      audio.play().catch(showState);
+    }
+
+    function start(section) {
+      var btn = buttonOf(section);
+      var src = btn && btn.getAttribute('data-audio');
+      if (!src) return;
+      current = section;
+      var n = parseInt(section.getAttribute('data-index'), 10) + 1;
+      var title = section.querySelector('.title').textContent;
+      num.setAttribute('data-num', n);
+      num.textContent = numeral(n);
+      name.textContent = title;
+      audio.src = src;
+      bar.hidden = false;
+      document.body.classList.add('has-player');
+      showProgress();
+      play();
+      if ('mediaSession' in navigator && window.MediaMetadata) {
+        navigator.mediaSession.metadata = new MediaMetadata({
+          title: numeral(n) + ' ' + title,
+          artist: 'Epictetus',
+          album: 'Enchiridion',
+          artwork: [{ src: 'assets/images/app_icon_512.png', sizes: '512x512', type: 'image/png' }]
+        });
+      }
+    }
+
+    function skip(by) {
+      if (!current) return;
+      var to = (audio.currentTime || 0) + by;
+      audio.currentTime = Math.max(0, Math.min(to, audio.duration || to));
+      showProgress();
+    }
+
+    function togglePlay() {
+      if (!current) return;
+      if (audio.paused) play(); else audio.pause();
+    }
+
     document.querySelectorAll('.play-btn').forEach(function (btn) {
       btn.addEventListener('click', function () {
-        var src = btn.getAttribute('data-audio');
-        if (!src) return;
-        if (audio.getAttribute('data-current') === src && !audio.paused) {
-          audio.pause();
-          resetPlayButtons();
-          return;
-        }
-        resetPlayButtons();
-        audio.src = src;
-        audio.setAttribute('data-current', src);
-        audio.play().catch(function () {
-          resetPlayButtons();
-          audio.removeAttribute('data-current');
-        });
-        btn.classList.add('playing');
-        btn.querySelector('.play-label').textContent = 'Pause';
-        btn.setAttribute('aria-label', 'Pause audio');
+        var section = btn.closest('.chapter');
+        if (section === current) togglePlay();
+        else start(section);
       });
     });
+    toggle.addEventListener('click', togglePlay);
+    document.getElementById('player-back').addEventListener('click', function () { skip(-SKIP); });
+    document.getElementById('player-forward').addEventListener('click', function () { skip(SKIP); });
+    document.getElementById('player-title').addEventListener('click', function () {
+      if (current) current.scrollIntoView({ behavior: 'smooth' });
+    });
+
+    seek.addEventListener('input', function () {
+      dragging = true;
+      showProgress();
+    });
+    seek.addEventListener('change', function () {
+      audio.currentTime = parseFloat(seek.value) || 0;
+      dragging = false;
+      showProgress();
+    });
+
+    ['play', 'pause', 'playing'].forEach(function (type) {
+      audio.addEventListener(type, showState);
+    });
+    ['timeupdate', 'loadedmetadata', 'durationchange'].forEach(function (type) {
+      audio.addEventListener(type, showProgress);
+    });
+    audio.addEventListener('ended', function () {
+      var next = current && current.nextElementSibling;
+      if (next && buttonOf(next) && buttonOf(next).getAttribute('data-audio')) start(next);
+      else showState();
+    });
+    audio.addEventListener('error', function () {
+      showState();
+    });
+
+    if ('mediaSession' in navigator) {
+      var actions = {
+        play: play,
+        pause: function () { audio.pause(); },
+        seekbackward: function () { skip(-SKIP); },
+        seekforward: function () { skip(SKIP); },
+        seekto: function (e) { audio.currentTime = e.seekTime; showProgress(); }
+      };
+      Object.keys(actions).forEach(function (action) {
+        try { navigator.mediaSession.setActionHandler(action, actions[action]); } catch (e) {}
+      });
+    }
   }
 
   function init() {
