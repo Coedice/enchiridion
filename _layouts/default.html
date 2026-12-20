@@ -20,6 +20,35 @@
         document.documentElement.classList.add('roman');
       }
     } catch (e) {}
+
+    /* Page turn between the contents and a chapter: tag the browser's page
+       transition "open" or "close" by where it comes from and goes to. */
+    (function () {
+      function kind(url) {
+        if (!url) return '';
+        var path = new URL(url, location.href).pathname;
+        if (/content\.html$/.test(path)) return 'chapter';
+        if (/\/(index\.html)?$/.test(path)) return 'contents';
+        return 'other';
+      }
+      window.addEventListener('pagereveal', function (e) {
+        if (!e.viewTransition) return;
+        var from = '', to = kind(location.href), nav = window.navigation;
+        if (nav && nav.activation && nav.activation.from) {
+          from = kind(nav.activation.from.url);
+        } else {
+          try { from = sessionStorage.getItem('turnFrom') || ''; } catch (err) {}
+        }
+        try { sessionStorage.removeItem('turnFrom'); } catch (err) {}
+        if (from === 'contents' && to === 'chapter') e.viewTransition.types.add('open');
+        else if (from === 'chapter' && to === 'contents') e.viewTransition.types.add('close');
+        else e.viewTransition.skipTransition();
+      });
+      // Browsers without the Navigation API learn where a page came from here
+      window.addEventListener('pageswap', function () {
+        try { sessionStorage.setItem('turnFrom', kind(location.href)); } catch (err) {}
+      });
+    })();
   </script>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">

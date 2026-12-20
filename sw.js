@@ -1,4 +1,4 @@
-var CACHE = 'enchiridion-v10';
+var CACHE = 'enchiridion-v11';
 var CORE = [
   './',
   './index.html',
