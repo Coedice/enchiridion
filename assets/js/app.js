@@ -27,9 +27,9 @@
 
   function getRoman() {
     try {
-      return localStorage.getItem(STORAGE_ROMAN) === 'true';
+      return localStorage.getItem(STORAGE_ROMAN) !== 'false';
     } catch (e) {
-      return false;
+      return true;
     }
   }
 
@@ -54,7 +54,7 @@
     } catch (e) {}
     document.documentElement.classList.toggle('dark', value);
     var meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.content = value ? '#111111' : '#ffffff';
+    if (meta) meta.content = value ? '#1e1d1b' : '#e9e6df';
   }
 
   function romanize(number) {

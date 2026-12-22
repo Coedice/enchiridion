@@ -1,4 +1,4 @@
-var CACHE = 'enchiridion-v11';
+var CACHE = 'enchiridion-v12';
 var CORE = [
   './',
   './index.html',
@@ -10,8 +10,9 @@ var CORE = [
   './assets/data/translations.json',
   './assets/images/app_icon.png',
   './assets/images/app_icon_192.png',
-  './assets/fonts/space-grotesk.woff2',
-  './assets/fonts/inter.woff2'
+  './assets/fonts/cinzel.woff2',
+  './assets/fonts/cormorant-garamond.woff2',
+  './assets/fonts/cormorant-garamond-italic.woff2'
 ];
 
 self.addEventListener('install', function (event) {
