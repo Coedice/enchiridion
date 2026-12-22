@@ -4,22 +4,25 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
   <title>{% if page.title %}{{ page.title }} - {% endif %}Enchiridion</title>
-  <link rel="preload" href="{{ '/assets/fonts/space-grotesk.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{{ '/assets/fonts/cinzel.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{{ '/assets/fonts/cormorant-garamond.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
   <link rel="manifest" href="{{ '/manifest.json' | relative_url }}">
   <link rel="apple-touch-icon" href="{{ '/assets/images/app_icon.png' | relative_url }}">
   <link rel="icon" type="image/png" sizes="192x192" href="{{ '/assets/images/app_icon_192.png' | relative_url }}">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" content="#e9e6df">
   <script>
     try {
       if (localStorage.getItem('darkMode') === 'true') {
         document.documentElement.classList.add('dark');
-        document.querySelector('meta[name="theme-color"]').content = '#111111';
+        document.querySelector('meta[name="theme-color"]').content = '#1e1d1b';
       }
-      if (localStorage.getItem('useRomanNumerals') === 'true') {
+      if (localStorage.getItem('useRomanNumerals') !== 'false') {
         document.documentElement.classList.add('roman');
       }
-    } catch (e) {}
+    } catch (e) {
+      document.documentElement.classList.add('roman');
+    }
 
     /* Page turn between the contents and a chapter: tag the browser's page
        transition "open" or "close" by where it comes from and goes to. */
