@@ -1,40 +1,53 @@
 @font-face {
-  font-family: "Space Grotesk";
-  src: url("../fonts/space-grotesk.woff2") format("woff2");
-  font-weight: 300 700;
+  font-family: "Cinzel";
+  src: url("../fonts/cinzel.woff2") format("woff2");
+  font-weight: 400 700;
   font-display: swap;
 }
 
 @font-face {
-  font-family: "Inter";
-  src: url("../fonts/inter.woff2") format("woff2");
-  font-weight: 100 900;
+  font-family: "Cormorant Garamond";
+  src: url("../fonts/cormorant-garamond.woff2") format("woff2");
+  font-weight: 400 600;
+  font-style: normal;
   font-display: swap;
 }
 
+@font-face {
+  font-family: "Cormorant Garamond";
+  src: url("../fonts/cormorant-garamond-italic.woff2") format("woff2");
+  font-weight: 400 600;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* Inscription: pale stone, carved Roman capitals, double rules */
 :root {
-  --bg: #ffffff;
-  --text: #111111;
-  --body: #222222;
-  --muted: #555555;
-  --rule: #e3e3e0;
-  --strong-rule: #111111;
-  --red: #c8261b;
-  --on-red: #ffffff;
-  --display: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
-  --sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --bg: #e9e6df;
+  --text: #23211e;
+  --body: #2b2925;
+  --muted: #6d675d;
+  --rule: #cfc9bd;
+  --strong-rule: #8f887c;
+  --ink: #23211e;
+  --on-ink: #e9e6df;
+  --carve: 0 1px 0 rgba(255, 255, 255, 0.6), 0 -1px 0 rgba(0, 0, 0, 0.12);
+  --caps: "Cinzel", "Trajan Pro", "Times New Roman", serif;
+  --serif: "Cormorant Garamond", Garamond, Georgia, serif;
   color-scheme: light;
 }
 
+/* Basalt: the same stone, dark */
 html.dark {
-  --bg: #111111;
-  --text: #f2f2ef;
-  --body: #dcdcd8;
-  --muted: #a3a39e;
-  --rule: #2c2c2c;
-  --strong-rule: #f2f2ef;
-  --red: #ff5a4d;
-  --on-red: #111111;
+  --bg: #1e1d1b;
+  --text: #ece7dc;
+  --body: #d6d0c4;
+  --muted: #a39d90;
+  --rule: #3c3a35;
+  --strong-rule: #6f6a60;
+  --ink: #ece7dc;
+  --on-ink: #1e1d1b;
+  --carve: 0 -1px 0 rgba(0, 0, 0, 0.9), 0 1px 0 rgba(255, 255, 255, 0.08);
   color-scheme: dark;
 }
 
@@ -51,7 +64,7 @@ body {
 body {
   background: var(--bg);
   color: var(--text);
-  font-family: var(--sans);
+  font-family: var(--serif);
   -webkit-font-smoothing: antialiased;
   min-height: 100vh;
   touch-action: manipulation;
@@ -73,77 +86,94 @@ button {
 }
 
 :focus-visible {
-  outline: 2px solid var(--red);
+  outline: 2px solid var(--ink);
   outline-offset: 2px;
 }
 
-/* Square icon buttons */
+/* Icon buttons */
 .icon-btn {
   width: 44px;
   height: 44px;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--text);
+  color: var(--muted);
   background: none;
   border: none;
   flex: none;
 }
 
-.icon-btn.solid {
-  background: var(--text);
-  color: var(--bg);
+.icon-btn:hover {
+  color: var(--text);
 }
 
 /* Home */
 .masthead {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 16px;
-  padding: max(36px, env(safe-area-inset-top)) 24px 0;
+  position: relative;
+  padding: max(16px, env(safe-area-inset-top)) 26px 0;
+}
+
+.masthead .icon-btn {
+  position: absolute;
+  top: max(8px, env(safe-area-inset-top));
+  right: 12px;
+}
+
+.masthead-block {
+  margin-top: 40px;
+  padding: 20px 0 18px;
+  border-top: 3px double var(--strong-rule);
+  border-bottom: 3px double var(--strong-rule);
+  text-align: center;
+}
+
+.kicker {
+  margin: 0;
+  font-family: var(--caps);
+  font-size: 13px;
+  letter-spacing: 0.4em;
+  padding-left: 0.4em;
+  color: var(--muted);
 }
 
 .masthead h1 {
-  margin: 0;
-  font-family: var(--display);
-  font-size: 44px;
-  font-weight: 700;
-  line-height: 0.95;
-  letter-spacing: -1.5px;
+  margin: 10px 0 0;
+  font-family: var(--caps);
+  font-size: 30px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  padding-left: 0.16em;
+  text-shadow: var(--carve);
 }
 
-.byline {
-  display: flex;
-  gap: 16px;
-  margin: 0;
-  padding: 12px 24px 16px;
-  font-size: 13px;
+.masthead .subtitle {
+  margin: 6px 0 0;
+  font-size: 18px;
+  font-style: italic;
   color: var(--muted);
-  border-bottom: 2px solid var(--strong-rule);
 }
 
 .toc {
   list-style: none;
   margin: 0;
-  padding: 0 0 40px;
+  padding: 12px 26px 48px;
 }
 
 .toc a {
   display: flex;
-  align-items: center;
-  gap: 16px;
-  min-height: 50px;
-  padding: 0 24px;
+  align-items: baseline;
+  gap: 12px;
+  min-height: 48px;
+  padding-top: 12px;
   border-bottom: 1px solid var(--rule);
 }
 
 .toc .num {
-  min-width: 28px;
-  font-family: var(--display);
-  font-size: 15px;
-  font-weight: 500;
-  color: var(--red);
+  min-width: 34px;
+  font-family: var(--caps);
+  font-size: 14px;
+  letter-spacing: 0.08em;
+  color: var(--muted);
   font-variant-numeric: tabular-nums;
 }
 
@@ -153,17 +183,19 @@ html.roman .toc .num {
 
 .toc .title {
   flex: 1;
-  font-family: var(--display);
-  font-size: 20px;
+  font-size: 21px;
   font-weight: 500;
 }
 
 .toc .chevron {
-  color: var(--muted);
+  color: var(--strong-rule);
+  align-self: center;
 }
 
 .toc a:hover .title {
-  color: var(--red);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
 }
 
 /* Top bar on reading and settings pages */
@@ -175,78 +207,72 @@ html.roman .toc .num {
   position: sticky;
   top: 0;
   background: var(--bg);
-  border-bottom: 2px solid var(--strong-rule);
+  border-bottom: 1px solid var(--rule);
   z-index: 10;
 }
 
 .appbar-title {
-  font-family: var(--display);
-  font-size: 17px;
-  font-weight: 700;
-  letter-spacing: -0.3px;
+  font-family: var(--caps);
+  font-size: 13px;
+  letter-spacing: 0.32em;
+  padding-left: 0.32em;
+  text-transform: uppercase;
+  color: var(--muted);
 }
 
 /* Reading */
 .content {
-  padding: 0 24px 50vh;
+  padding: 0 30px 50vh;
 }
 
 .chapter {
-  padding-top: 32px;
+  padding-top: 36px;
   scroll-margin-top: var(--bar, 62px);
 }
 
-.chapter .num {
-  font-family: var(--display);
-  font-size: 150px;
-  font-weight: 700;
-  line-height: 0.85;
-  letter-spacing: -8px;
-  color: var(--red);
-  margin-left: -6px;
-}
-
-html.roman .chapter .num {
-  font-size: 64px;
-  line-height: 1;
-  letter-spacing: -1px;
-  margin-left: 0;
-}
-
 .chapter-head {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 16px;
-  margin-top: 12px;
-  padding-bottom: 14px;
-  border-bottom: 2px solid var(--strong-rule);
+  padding: 18px 0 16px;
+  border-top: 3px double var(--strong-rule);
+  border-bottom: 3px double var(--strong-rule);
+  text-align: center;
+}
+
+.chapter .num {
+  font-family: var(--caps);
+  font-size: 56px;
+  font-weight: 400;
+  line-height: 1;
+  color: var(--text);
+  text-shadow: var(--carve);
 }
 
 .chapter .title {
-  margin: 0;
-  font-family: var(--display);
-  font-size: 32px;
-  font-weight: 700;
-  letter-spacing: -0.8px;
-  line-height: 1.1;
-  min-width: 0;
+  margin: 8px 0 0;
+  font-family: var(--caps);
+  font-size: 23px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  padding-left: 0.2em;
+  text-transform: uppercase;
+  line-height: 1.25;
   overflow-wrap: anywhere;
+  text-shadow: var(--carve);
 }
 
 .play-btn {
   display: none;
-  flex: none;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
   height: 44px;
-  padding: 0 16px;
-  border: none;
-  background: var(--red);
-  color: var(--on-red);
-  font-family: var(--display);
-  font-size: 14px;
-  font-weight: 500;
+  margin: 16px auto 0;
+  padding: 0 18px;
+  border: 1px solid var(--ink);
+  background: var(--ink);
+  color: var(--on-ink);
+  font-family: var(--caps);
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
   cursor: pointer;
 }
 
@@ -258,13 +284,13 @@ html.roman .chapter .num {
   width: 0;
   height: 0;
   border-style: solid;
-  border-width: 6px 0 6px 10px;
+  border-width: 5px 0 5px 9px;
   border-color: transparent transparent transparent currentColor;
 }
 
 .play-btn.playing .play-icon {
-  width: 10px;
-  height: 12px;
+  width: 9px;
+  height: 11px;
   border-width: 0 3px;
   border-color: currentColor;
 }
@@ -278,6 +304,18 @@ html.roman .chapter .num {
   display: none;
 }
 
+.chapter .text {
+  margin: 22px 0 0;
+  font-size: 20px;
+  line-height: 1.55;
+  color: var(--body);
+  white-space: pre-line;
+  text-align: justify;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+  user-select: text;
+}
+
 /* Player bar */
 .player {
   position: fixed;
@@ -286,11 +324,11 @@ html.roman .chapter .num {
   bottom: 0;
   max-width: 640px;
   margin: 0 auto;
-  padding: 10px 24px max(14px, env(safe-area-inset-bottom));
+  padding: 10px 26px max(14px, env(safe-area-inset-bottom));
   background: var(--bg);
-  border-top: 2px solid var(--strong-rule);
+  border-top: 3px double var(--strong-rule);
   z-index: 20;
-  font-family: var(--display);
+  font-family: var(--caps);
 }
 
 .player[hidden] {
@@ -300,6 +338,7 @@ html.roman .chapter .num {
 .player-title {
   display: flex;
   align-items: baseline;
+  justify-content: center;
   gap: 10px;
   width: 100%;
   min-height: 32px;
@@ -307,20 +346,20 @@ html.roman .chapter .num {
   border: none;
   background: none;
   color: var(--text);
-  text-align: left;
   cursor: pointer;
+  font-family: var(--caps);
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
 }
 
 .player-title .num {
-  color: var(--red);
-  font-size: 15px;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+  font-size: 13px;
 }
 
 .player-name {
-  font-size: 17px;
-  font-weight: 700;
+  font-size: 14px;
+  font-weight: 600;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -334,8 +373,7 @@ html.roman .chapter .num {
 
 .player-clock {
   min-width: 38px;
-  font-size: 13px;
-  font-weight: 500;
+  font-size: 12px;
   color: var(--muted);
   font-variant-numeric: tabular-nums;
 }
@@ -355,31 +393,33 @@ html.roman .chapter .num {
 }
 
 #player-seek::-webkit-slider-runnable-track {
-  height: 4px;
-  background: linear-gradient(to right, var(--red) var(--progress, 0%), var(--rule) var(--progress, 0%));
+  height: 2px;
+  background: linear-gradient(to right, var(--ink) var(--progress, 0%), var(--rule) var(--progress, 0%));
 }
 
 #player-seek::-moz-range-track {
-  height: 4px;
-  background: linear-gradient(to right, var(--red) var(--progress, 0%), var(--rule) var(--progress, 0%));
+  height: 2px;
+  background: linear-gradient(to right, var(--ink) var(--progress, 0%), var(--rule) var(--progress, 0%));
 }
 
 #player-seek::-webkit-slider-thumb {
   -webkit-appearance: none;
-  width: 16px;
-  height: 16px;
-  margin-top: -6px;
-  background: var(--text);
+  width: 12px;
+  height: 12px;
+  margin-top: -5px;
+  background: var(--ink);
   border: none;
   border-radius: 0;
+  transform: rotate(45deg);
 }
 
 #player-seek::-moz-range-thumb {
-  width: 16px;
-  height: 16px;
-  background: var(--text);
+  width: 12px;
+  height: 12px;
+  background: var(--ink);
   border: none;
   border-radius: 0;
+  transform: rotate(45deg);
 }
 
 .player-controls {
@@ -403,14 +443,14 @@ html.roman .chapter .num {
   height: 48px;
   background: none;
   color: var(--text);
-  font-family: var(--display);
+  font-family: var(--caps);
 }
 
 .player-toggle {
-  width: 60px;
-  height: 60px;
-  background: var(--red);
-  color: var(--on-red);
+  width: 56px;
+  height: 56px;
+  background: var(--ink);
+  color: var(--on-ink);
 }
 
 .player-toggle .icon-pause,
@@ -422,38 +462,32 @@ html.roman .chapter .num {
   display: block;
 }
 
-.chapter .text {
-  margin: 20px 0 0;
-  font-size: 18px;
-  line-height: 1.55;
-  color: var(--body);
-  white-space: pre-line;
-  user-select: text;
-}
-
 /* Settings */
 .settings {
-  padding: 24px;
+  padding: 28px 26px;
   display: flex;
   flex-direction: column;
 }
 
 .settings .label {
-  font-size: 13px;
+  font-family: var(--caps);
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
   color: var(--muted);
-  margin-bottom: 8px;
+  margin-bottom: 10px;
 }
 
 .settings select {
   appearance: none;
-  background: var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center;
+  background: var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%238f887c' stroke-width='1.5'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center;
   color: var(--text);
-  border: 2px solid var(--strong-rule);
+  border: 1px solid var(--strong-rule);
   border-radius: 0;
   height: 48px;
   padding: 0 40px 0 12px;
-  font-family: var(--display);
-  font-size: 17px;
+  font-family: var(--serif);
+  font-size: 19px;
   font-weight: 500;
   width: 100%;
 }
@@ -465,9 +499,10 @@ html.roman .chapter .num {
   color: var(--text);
   border: 1px solid var(--rule);
   border-radius: 0;
-  font-family: var(--display);
-  font-size: 15px;
-  font-weight: 500;
+  font-family: var(--caps);
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
   cursor: pointer;
 }
 
@@ -481,14 +516,13 @@ html.roman .chapter .num {
   justify-content: space-between;
   min-height: 60px;
   border-bottom: 1px solid var(--rule);
-  font-family: var(--display);
-  font-size: 18px;
+  font-size: 20px;
   font-weight: 500;
 }
 
 .settings .row:first-of-type {
-  margin-top: 24px;
-  border-top: 2px solid var(--strong-rule);
+  margin-top: 28px;
+  border-top: 3px double var(--strong-rule);
 }
 
 .settings .row + .outline-btn {
@@ -516,31 +550,34 @@ html.roman .chapter .num {
 .switch .slider {
   position: absolute;
   inset: 0;
-  background: var(--muted);
+  border: 1px solid var(--strong-rule);
+  background: transparent;
   transition: background 0.2s;
 }
 
 .switch .slider::before {
   position: absolute;
   content: "";
-  height: 22px;
-  width: 22px;
+  height: 20px;
+  width: 20px;
   left: 4px;
   top: 4px;
-  background: var(--bg);
+  background: var(--strong-rule);
   transition: transform 0.2s;
 }
 
 .switch input:checked + .slider {
-  background: var(--red);
+  background: var(--ink);
+  border-color: var(--ink);
 }
 
 .switch input:checked + .slider::before {
+  background: var(--on-ink);
   transform: translateX(22px);
 }
 
 .switch input:focus-visible + .slider {
-  outline: 2px solid var(--red);
+  outline: 2px solid var(--ink);
   outline-offset: 2px;
 }
 
