@@ -324,7 +324,7 @@ html.roman .toc .num {
   bottom: 0;
   max-width: 640px;
   margin: 0 auto;
-  padding: 10px 26px max(14px, env(safe-area-inset-bottom));
+  padding: 10px 26px calc(18px + env(safe-area-inset-bottom, 0px));
   background: var(--bg);
   border-top: 3px double var(--strong-rule);
   z-index: 20;
