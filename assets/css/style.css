@@ -365,9 +365,9 @@ html.roman .toc .num {
   line-height: 1.55;
   color: var(--body);
   white-space: pre-line;
-  text-align: justify;
-  hyphens: auto;
-  -webkit-hyphens: auto;
+  text-align: left;
+  hyphens: manual;
+  -webkit-hyphens: manual;
   user-select: text;
 }
 
