@@ -17,6 +17,10 @@
         document.documentElement.classList.add('dark');
         document.querySelector('meta[name="theme-color"]').content = '#1e1d1b';
       }
+      var font = localStorage.getItem('readingFont');
+      if (font) document.documentElement.dataset.font = font;
+      var size = localStorage.getItem('textSize');
+      if (size) document.documentElement.dataset.size = size;
       if (localStorage.getItem('useRomanNumerals') !== 'false') {
         document.documentElement.classList.add('roman');
       }
