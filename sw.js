@@ -1,4 +1,4 @@
-var CACHE = 'enchiridion-v15';
+var CACHE = 'enchiridion-v16';
 var CORE = [
   './',
   './index.html',
@@ -8,6 +8,7 @@ var CORE = [
   './assets/css/style.css',
   './assets/js/app.js',
   './assets/data/translations.json',
+  './assets/data/timings/william-abbott-oldfather.json',
   './assets/images/app_icon.png',
   './assets/images/app_icon_192.png',
   './assets/fonts/cinzel.woff2',
@@ -60,7 +61,8 @@ self.addEventListener('fetch', function (event) {
           return response;
         })
         .catch(function () {
-          return caches.match(request).then(function (cached) {
+          // Search results link to content.html?q=...; offline, serve the cached page
+          return caches.match(request, { ignoreSearch: true }).then(function (cached) {
             return cached || caches.match('./index.html');
           });
         })
