@@ -64,6 +64,8 @@
   --serif: "Cormorant Garamond", Garamond, Georgia, serif;
   --read: var(--serif);
   --read-size: 20px;
+  --mark: #e2cf98;
+  --reading: rgba(35, 33, 30, 0.1);
   color-scheme: light;
 }
 
@@ -97,6 +99,8 @@ html.dark {
   --ink: #ece7dc;
   --on-ink: #1e1d1b;
   --carve: 0 -1px 0 rgba(0, 0, 0, 0.9), 0 1px 0 rgba(255, 255, 255, 0.08);
+  --mark: #5c4c22;
+  --reading: rgba(236, 231, 220, 0.14);
   color-scheme: dark;
 }
 
@@ -801,4 +805,137 @@ html.roman .toc .num {
   to {
     filter: brightness(1);
   }
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* Search on the contents page */
+.search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 22px 26px 0;
+  padding: 0 4px 0 2px;
+  height: 48px;
+  border-bottom: 1px solid var(--strong-rule);
+  color: var(--muted);
+}
+
+.search input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: 0;
+  background: none;
+  color: var(--text);
+  font-family: var(--read);
+  font-size: 20px;
+  outline: none;
+  appearance: none;
+}
+
+.search input::placeholder {
+  color: var(--muted);
+  font-style: italic;
+}
+
+.search input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.search:focus-within {
+  border-bottom-color: var(--ink);
+  color: var(--text);
+}
+
+.search-clear {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.search-count {
+  margin: 14px 26px 0;
+  font-family: var(--caps);
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.results {
+  list-style: none;
+  margin: 0;
+  padding: 4px 26px 48px;
+}
+
+.results a {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.results .num {
+  min-width: 34px;
+  font-family: var(--caps);
+  font-size: 14px;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+
+html.roman .results .num {
+  min-width: 64px;
+}
+
+.result-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.result-title {
+  display: block;
+  font-family: var(--caps);
+  font-size: 13px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.result-snippet {
+  display: block;
+  margin-top: 4px;
+  font-family: var(--read);
+  font-size: 18px;
+  line-height: 1.45;
+  color: var(--body);
+}
+
+.results mark {
+  background: var(--mark);
+  color: var(--text);
+  padding: 0 1px;
+}
+
+/* The search hit a result jumps to, and the word being read aloud */
+::highlight(search-hit) {
+  background-color: var(--mark);
+  color: var(--text);
+}
+
+::highlight(reading) {
+  background-color: var(--reading);
+  text-decoration: underline;
+  text-decoration-color: var(--ink);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.22em;
 }
