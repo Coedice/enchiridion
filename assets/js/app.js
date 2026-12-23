@@ -200,8 +200,8 @@
         map.push(i);
         continue;
       }
-      var f = ch.normalize('NFD').replace(/[̀-ͯͅ]/g, '').toLowerCase()
-        .replace(/[‘’ʼ]/g, "'").replace(/[“”]/g, '"');
+      var f = ch.normalize('NFD').replace(/[\u0300-\u036f\u0345]/g, '').toLowerCase()
+        .replace(/['\u2018\u2019\u02bc]/g, '').replace(/[\u201c\u201d]/g, '"');
       for (var j = 0; j < f.length; j++) {
         out += f[j];
         map.push(i);
