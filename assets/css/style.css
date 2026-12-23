@@ -21,6 +21,34 @@
   font-display: swap;
 }
 
+@font-face {
+  font-family: "EB Garamond";
+  src: url("../fonts/eb-garamond.woff2") format("woff2");
+  font-weight: 400 600;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Literata";
+  src: url("../fonts/literata.woff2") format("woff2");
+  font-weight: 400 600;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Source Serif 4";
+  src: url("../fonts/source-serif-4.woff2") format("woff2");
+  font-weight: 400 600;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Atkinson Hyperlegible";
+  src: url("../fonts/atkinson-hyperlegible.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
 /* Inscription: pale stone, carved Roman capitals, double rules */
 :root {
   --bg: #e9e6df;
@@ -34,8 +62,29 @@
   --carve: 0 1px 0 rgba(255, 255, 255, 0.6), 0 -1px 0 rgba(0, 0, 0, 0.12);
   --caps: "Cinzel", "Trajan Pro", "Times New Roman", serif;
   --serif: "Cormorant Garamond", Garamond, Georgia, serif;
+  --read: var(--serif);
+  --read-size: 20px;
   color-scheme: light;
 }
+
+/* Reading font and text size, chosen in Settings */
+html[data-font="eb-garamond"],
+.font-choice[data-font="eb-garamond"] { --read: "EB Garamond", Garamond, Georgia, serif; }
+html[data-font="literata"],
+.font-choice[data-font="literata"] { --read: "Literata", Georgia, serif; }
+html[data-font="source-serif"],
+.font-choice[data-font="source-serif"] { --read: "Source Serif 4", Georgia, serif; }
+html[data-font="atkinson"],
+.font-choice[data-font="atkinson"] { --read: "Atkinson Hyperlegible", -apple-system, system-ui, sans-serif; }
+html[data-font="system"],
+.font-choice[data-font="system"] { --read: ui-serif, "New York", Georgia, serif; }
+.font-choice[data-font="cormorant"] { --read: var(--serif); }
+
+html[data-size="0"] { --read-size: 16px; }
+html[data-size="1"] { --read-size: 18px; }
+html[data-size="3"] { --read-size: 23px; }
+html[data-size="4"] { --read-size: 26px; }
+html[data-size="5"] { --read-size: 30px; }
 
 /* Basalt: the same stone, dark */
 html.dark {
@@ -183,6 +232,7 @@ html.roman .toc .num {
 
 .toc .title {
   flex: 1;
+  font-family: var(--read);
   font-size: 21px;
   font-weight: 500;
 }
@@ -306,7 +356,8 @@ html.roman .toc .num {
 
 .chapter .text {
   margin: 22px 0 0;
-  font-size: 20px;
+  font-family: var(--read);
+  font-size: var(--read-size);
   line-height: 1.55;
   color: var(--body);
   white-space: pre-line;
@@ -510,6 +561,117 @@ html.roman .toc .num {
   border-color: var(--strong-rule);
 }
 
+.font-choices {
+  margin-top: 32px;
+  border-top: 3px double var(--strong-rule);
+}
+
+.font-choices .label {
+  margin: 18px 0 4px;
+}
+
+.font-choice {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 52px;
+  border-bottom: 1px solid var(--rule);
+  font-family: var(--read);
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.font-choice input {
+  appearance: none;
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  border: 1px solid var(--strong-rule);
+  border-radius: 50%;
+  display: grid;
+  place-content: center;
+  cursor: pointer;
+}
+
+.font-choice input:checked::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--ink);
+}
+
+.font-choice input:focus-visible {
+  outline: 2px solid var(--strong-rule);
+  outline-offset: 2px;
+}
+
+.size-label {
+  margin-top: 28px;
+}
+
+.size-control {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.size-a {
+  font-family: var(--caps);
+  color: var(--muted);
+  line-height: 1;
+}
+
+.size-a.small { font-size: 13px; }
+.size-a.large { font-size: 24px; }
+
+.size-control input[type="range"] {
+  flex: 1;
+  appearance: none;
+  height: 44px;
+  margin: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.size-control input[type="range"]::-webkit-slider-runnable-track {
+  height: 1px;
+  background: var(--strong-rule);
+}
+
+.size-control input[type="range"]::-moz-range-track {
+  height: 1px;
+  background: var(--strong-rule);
+}
+
+.size-control input[type="range"]::-webkit-slider-thumb {
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  margin-top: -11px;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 1px solid var(--ink);
+}
+
+.size-control input[type="range"]::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 1px solid var(--ink);
+}
+
+.size-preview {
+  margin: 10px 0 0;
+  padding: 14px 0 0;
+  font-family: var(--read);
+  font-size: var(--read-size);
+  line-height: 1.55;
+  color: var(--body);
+}
+
 .settings .row {
   display: flex;
   align-items: center;
@@ -520,7 +682,7 @@ html.roman .toc .num {
   font-weight: 500;
 }
 
-.settings .row:first-of-type {
+.settings .size-preview + .row {
   margin-top: 28px;
   border-top: 3px double var(--strong-rule);
 }

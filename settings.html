@@ -16,6 +16,24 @@ title: Settings
   <select id="translation-select"></select>
   <button id="translation-source" class="outline-btn">View translation source</button>
 
+  <div class="font-choices" role="radiogroup" aria-labelledby="font-label">
+    <p class="label" id="font-label">Reading font</p>
+    <label class="font-choice" data-font="cormorant"><input type="radio" name="reading-font" value="cormorant"><span>Cormorant Garamond</span></label>
+    <label class="font-choice" data-font="eb-garamond"><input type="radio" name="reading-font" value="eb-garamond"><span>EB Garamond</span></label>
+    <label class="font-choice" data-font="literata"><input type="radio" name="reading-font" value="literata"><span>Literata</span></label>
+    <label class="font-choice" data-font="source-serif"><input type="radio" name="reading-font" value="source-serif"><span>Source Serif</span></label>
+    <label class="font-choice" data-font="atkinson"><input type="radio" name="reading-font" value="atkinson"><span>Atkinson Hyperlegible</span></label>
+    <label class="font-choice" data-font="system"><input type="radio" name="reading-font" value="system"><span>System serif</span></label>
+  </div>
+
+  <label class="label size-label" for="size-range">Text size</label>
+  <div class="size-control">
+    <span class="size-a small" aria-hidden="true">A</span>
+    <input type="range" id="size-range" min="0" max="5" step="1">
+    <span class="size-a large" aria-hidden="true">A</span>
+  </div>
+  <p class="size-preview" id="size-preview">Some things are under our control, while others are not under our control.</p>
+
   <div class="row">
     <label for="dark-toggle">Dark mode</label>
     <span class="switch">
