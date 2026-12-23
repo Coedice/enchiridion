@@ -2,6 +2,10 @@
   var STORAGE_TRANSLATION = 'selectedTranslation';
   var STORAGE_ROMAN = 'useRomanNumerals';
   var STORAGE_DARK = 'darkMode';
+  var STORAGE_FONT = 'readingFont';
+  var STORAGE_SIZE = 'textSize';
+  var DEFAULT_FONT = 'cormorant';
+  var DEFAULT_SIZE = 2;
   var DEFAULT_TRANSLATION = 'William Abbott Oldfather';
 
   var AUDIO_SLUGS = {
@@ -55,6 +59,55 @@
     document.documentElement.classList.toggle('dark', value);
     var meta = document.querySelector('meta[name="theme-color"]');
     if (meta) meta.content = value ? '#1e1d1b' : '#e9e6df';
+  }
+
+  function getFont() {
+    try {
+      return localStorage.getItem(STORAGE_FONT) || DEFAULT_FONT;
+    } catch (e) {
+      return DEFAULT_FONT;
+    }
+  }
+
+  function setFont(value) {
+    try {
+      localStorage.setItem(STORAGE_FONT, value);
+    } catch (e) {}
+    document.documentElement.dataset.font = value;
+  }
+
+  function getSize() {
+    try {
+      var n = parseInt(localStorage.getItem(STORAGE_SIZE), 10);
+      return n >= 0 && n <= 5 ? n : DEFAULT_SIZE;
+    } catch (e) {
+      return DEFAULT_SIZE;
+    }
+  }
+
+  function setSize(value) {
+    try {
+      localStorage.setItem(STORAGE_SIZE, String(value));
+    } catch (e) {}
+    document.documentElement.dataset.size = String(value);
+  }
+
+  function initReadingSettings() {
+    var radios = document.querySelectorAll('input[name="reading-font"]');
+    var range = document.getElementById('size-range');
+    var current = getFont();
+    Array.prototype.forEach.call(radios, function (radio) {
+      radio.checked = radio.value === current;
+      radio.addEventListener('change', function () {
+        if (radio.checked) setFont(radio.value);
+      });
+    });
+    if (range) {
+      range.value = getSize();
+      range.addEventListener('input', function () {
+        setSize(parseInt(range.value, 10));
+      });
+    }
   }
 
   function romanize(number) {
@@ -352,6 +405,7 @@
 
   function init() {
     applyNumerals();
+    initReadingSettings();
     initPlayer();
     loadTranslations().then(function (data) {
       if (document.getElementById('content-page')) {
